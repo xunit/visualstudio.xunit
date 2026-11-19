@@ -2,6 +2,7 @@
   <Import Project="..\Versions.props" />
 
   <PropertyGroup>
+    <BeforePack>$(BeforePack);UpdateNuSpecProperties</BeforePack>
     <DebugType>embedded</DebugType>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <LangVersion>14.0</LangVersion>
@@ -94,7 +95,7 @@
     </PropertyGroup>
   </Target>
 
-  <Target Name="UpdateNuSpecProperties" BeforeTargets="GenerateNuspec" DependsOnTargets="GetBuildVersion">
+  <Target Name="UpdateNuSpecProperties" DependsOnTargets="GetBuildVersion">
     <PropertyGroup>
       <SignedPath />
       <SignedPath Condition=" '$(SIGN_APP_SECRET)' != '' ">signed\</SignedPath>
